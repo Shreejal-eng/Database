@@ -1,0 +1,127 @@
+SELECT MAX(salary) from users;
+
+SELECT ROUND(MAX(salary)) from users;
+
+SELECT CEIL(MAX(salary)) from users;
+
+SELECT FLOOR(MAX(salary)) from users;
+
+SELECT TRUNC(MAX(salary)) from users;
+
+SELECT TRUNC(MAX(salary),1) from users;
+
+SELECT TRIM(name) from users;
+
+SELECT LTRIM(name) from users;
+
+SELECT RTRIM(name) from users;
+
+SELECT TRIM(leading 'R' from name) from users;
+
+SELECT LOWER(name) from users;
+
+SELECT CONCAT(name, salary) from users;
+
+SELECT ROUND(salary,2) FROM employees;
+
+SELECT CEIL(salary) FROM employees;
+
+SELECT FLOOR(salary) FROM employees;
+
+SELECT MOD(emp_id,2) FROM employees;
+
+SELECT ROUND(price) FROM products;
+
+SELECT CEIL(price) FROM products;
+SELECT UPPER(emp_name) FROM employees;
+
+SELECT LOWER(emp_name) FROM employees;
+
+SELECT UPPER(name) FROM students;
+
+SELECT LOWER(email) FROM students;
+
+SELECT UPPER(city) FROM customers;
+
+SELECT LOWER(city) FROM customers;
+
+SELECT LENGTH(emp_name) FROM employees;
+
+SELECT SUBSTR(emp_name,1,3) FROM employees;
+
+SELECT LENGTH(name) FROM students;
+
+SELECT SUBSTR(email, INSTR(email,'@')+1) FROM students;
+
+SELECT LENGTH(city) FROM customers;
+
+SELECT SUBSTR(phone,1,4) FROM customers;
+
+SELECT REPLACE(job_title, 'Manager', 'Supervisor') FROM employees;
+
+SELECT REPLACE(email, 'gmail.com', 'yahoo.com') FROM students;
+
+SELECT REPLACE(city, 'Kathmandu', 'Pokhara') FROM customers;
+
+SELECT REPLACE(productname, ' ', '') FROM products;
+
+SELECT REPLACE(title, 'SQL', 'Database') FROM books;
+
+SELECT REPLACE(name, ' ', '') FROM users;
+
+SELECT TO_CHAR(salary, '$99,999.99') FROM employees;
+
+SELECT TO_CHAR(total_amount, '0,000,00') FROM orders;
+
+SELECT TO_CHAR(payment_date, 'DD-MON-YYYY') FROM payments;
+
+SELECT TO_CHAR(marks) FROM students;
+
+SELECT TO_CHAR(hire_date, 'DAY, DD MONTH YYYY') FROM employees;
+
+SELECT TO_CHAR(salary, '99999') FROM users;
+DECLARE
+    v_student_name VARCHAR2(50);
+BEGIN
+    SELECT student_firstname INTO v_student_name
+    FROM students
+    WHERE student_id = 1111;
+
+    DBMS_OUTPUT.PUT_LINE('Student Name: '  v_student_name);
+END;
+/
+
+
+DECLARE
+    un_counter NUMBER(3) := 0;
+BEGIN
+    LOOP
+        IF un_counter > 3 THEN
+            EXIT;
+        END IF;
+        DBMS_OUTPUT.PUT_LINE('counters has not exceeded 3');
+        un_counter := un_counter + 1;
+    END LOOP;
+END;
+/
+
+DECLARE
+    un_count NUMBER(3) := 0;
+BEGIN
+    WHILE un_count <= 3 LOOP
+        DBMS_OUTPUT.PUT_LINE('count is not exceeded');
+        un_count := un_count + 1;
+    END LOOP;
+END;
+/
+
+
+DECLARE
+    un_another_count NUMBER(3);
+BEGIN
+    FOR un_another_count IN 1..4 LOOP
+        DBMS_OUTPUT.PUT_LINE('loop number '  un_another_count);
+    END LOOP;
+END;
+/
+﻿
